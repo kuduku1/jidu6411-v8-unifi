@@ -139,16 +139,11 @@ uci -q commit firewall
 uci -q set uhttpd.main.http_keepalive='0'
 uci -q commit uhttpd
 
-# ── 10. IPv6 Relay Mode (Relay upstream /64 prefix to LAN/Wi-Fi clients) ──
-uci -q set dhcp.wan6=dhcp
-uci -q set dhcp.wan6.interface='wan6'
-uci -q set dhcp.wan6.master='1'
-uci -q set dhcp.wan6.ra='relay'
-uci -q set dhcp.wan6.dhcpv6='relay'
-uci -q set dhcp.wan6.ndp='relay'
-uci -q set dhcp.lan.ra='relay'
-uci -q set dhcp.lan.dhcpv6='relay'
-uci -q set dhcp.lan.ndp='relay'
-uci -q commit dhcp
+# ── 10. IPv6 3GPP Prefix Extension (Extend upstream /64 prefix from ODU to LAN) ──
+uci -q set network.wan6.reqprefix='auto'
+uci -q set network.wan6.extendprefix='1'
+uci -q set network.wan6.delegate='1'
+uci -q set network.lan.ip6assign='64'
+uci -q commit network
 
 exit 0
