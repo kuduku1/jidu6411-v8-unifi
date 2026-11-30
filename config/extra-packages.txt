@@ -40,12 +40,18 @@ usb-modeswitch
 
 # --- Network, Offloading, Multi-WAN, SQM, NAS ---
 kmod-wireguard
+kmod-tun
 kmod-zram
 kmod-nat46
+464xlat
+luci-proto-ipv6
 kmod-nft-offload
 kmod-nft-bridge
+kmod-sched-core
 kmod-sched-act-police
 kmod-sched-cake
+kmod-ifb
+tc-tiny
 kmod-ledtrig-timer
 mwan3
 luci-app-mwan3
@@ -66,3 +72,5 @@ iperf3
 ethtool
 ip-full
 zram-swap
+tcpdump-mini
+usteer
