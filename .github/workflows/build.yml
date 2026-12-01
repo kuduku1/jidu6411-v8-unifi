@@ -22,7 +22,7 @@ env:
   OPENWRT_REPO: https://github.com/openwrt/openwrt.git
   OPENWRT_BRANCH: main
   PR_NUMBER: "26498"
-  IWINFO_PRS: "51"
+  IWINFO_PRS: ""
   TARGET: qualcommbe
   SUBTARGET: ipq95xx
   SKUS: "6411"
