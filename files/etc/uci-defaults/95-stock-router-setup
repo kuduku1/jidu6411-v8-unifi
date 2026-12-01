@@ -144,8 +144,8 @@ uci -q set network.wan6.reqaddress='try'
 uci -q set network.wan6.reqprefix='auto'
 uci -q set network.wan6.delegate='1'
 uci -q set network.wan6.extendprefix='1'
+uci -q set network.wan6.ip6assign='64'
 uci -q set network.wan6.norelease='1'
-uci -q delete network.wan6.ip6assign
 uci -q set network.lan.ip6assign='64'
 uci -q commit network
 
