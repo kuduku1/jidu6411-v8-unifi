@@ -38,7 +38,7 @@ kmod-usb-net-ipheth
 kmod-usb-net-huawei-cdc-ncm
 usb-modeswitch
 
-# --- Network, Offloading, Multi-WAN, SQM, NAS ---
+# --- Network, Offloading, Multi-WAN, Conntrack, Iptables, NAS ---
 kmod-wireguard
 kmod-tun
 kmod-zram
@@ -47,18 +47,18 @@ kmod-nat46
 luci-proto-ipv6
 kmod-nft-offload
 kmod-nft-bridge
-kmod-sched-core
-kmod-sched-act-police
-kmod-sched-cake
-kmod-ifb
-tc-tiny
+kmod-nf-conntrack-netlink
+kmod-nft-compat
+kmod-ip6tables
+kmod-ipt-ipset
+kmod-ipt-core
+kmod-ipt-conntrack-extra
+kmod-ipt-ipopt
 kmod-ledtrig-timer
 mwan3
 luci-app-mwan3
 samba4-server
 luci-app-samba4
-sqm-scripts
-luci-app-sqm
 
 # --- Tools & Utilities ---
 gawk

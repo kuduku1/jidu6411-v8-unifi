@@ -115,7 +115,7 @@ if [ -d "$ROOT/variants/$VARIANT/files" ]; then
 fi
 if [ -d files ]; then
   find files -type f -exec sed -i -e 's/^\xef\xbb\xbf//' -e 's/\r$//' {} + 2>/dev/null || true
-  chmod +x files/etc/uci-defaults/* files/etc/init.d/* files/usr/sbin/* files/etc/hotplug.d/*/* 2>/dev/null || true
+  chmod +x files/etc/uci-defaults/* files/etc/init.d/* files/usr/sbin/* files/usr/libexec/rpcd/* files/etc/hotplug.d/*/* 2>/dev/null || true
 fi
 
 echo "::group::Config"

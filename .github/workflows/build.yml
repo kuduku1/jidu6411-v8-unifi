@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Semantic version tag (e.g. v1.0.9)"
-        default: "v1.0.9"
+        description: "Semantic version tag (e.g. v1.0.10)"
+        default: "v1.0.10"
         required: true
       variant:
         description: "Which image(s) to build"
         type: choice
-        options: [both-stock, stock-fast, stock-adguard]
-        default: both-stock
+        options: [all-three, stock, stock-fast, stock-adguard]
+        default: all-three
 
 permissions:
   contents: write
@@ -36,9 +36,10 @@ jobs:
       fail-fast: false
       matrix:
         variant: ${{ fromJSON(
+          inputs.variant == 'stock' && '["stock"]' ||
           inputs.variant == 'stock-fast' && '["stock-fast"]' ||
           inputs.variant == 'stock-adguard' && '["stock-adguard"]' ||
-          '["stock-fast","stock-adguard"]'
+          '["stock","stock-fast","stock-adguard"]'
           ) }}
 
     steps:

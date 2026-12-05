@@ -38,6 +38,7 @@ chmod +x /etc/init.d/adguardhome 2>/dev/null || true
 # Run dynamic storage selector (ext4 SSD vs RAM tmpfs)
 [ -x /usr/sbin/adguardhome-storage-select ] && /usr/sbin/adguardhome-storage-select
 
-[ -x /etc/init.d/adguardhome ] && /etc/init.d/adguardhome enable
+# Keep AdGuard Home disabled by default on first boot (enable from LuCI/SSH when desired)
+[ -x /etc/init.d/adguardhome ] && /etc/init.d/adguardhome disable
 
 exit 0
